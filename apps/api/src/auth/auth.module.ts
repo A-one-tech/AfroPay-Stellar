@@ -6,6 +6,8 @@ import { AuthController } from './auth.controller';
 import { JwtStrategy } from './jwt.strategy';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { PrismaModule } from '../prisma/prisma.module';
+import { ThrottleModule } from '../throttle';
+import { AuditModule } from '../audit';
 
 @Module({
   imports: [
@@ -15,6 +17,8 @@ import { PrismaModule } from '../prisma/prisma.module';
       signOptions: { expiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m' },
     }),
     PrismaModule,
+    ThrottleModule,
+    AuditModule,
   ],
   providers: [AuthService, JwtStrategy, JwtAuthGuard],
   controllers: [AuthController],
